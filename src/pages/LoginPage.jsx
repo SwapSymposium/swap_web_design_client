@@ -5,24 +5,26 @@ import Swap from "../assets/SwapWM.png";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faLock, faUser } from "@fortawesome/free-solid-svg-icons";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../hooks/useAuth";
 
-const LoginForm = () => {
+function LoginForm() {
 
     const navigate = useNavigate();
-
-    const [staffId, setStaffId] = useState("");
+    const apiUrl = import.meta.env.VITE_API_URL;
+    const [userId, setUserId] = useState("");
     const [password, setPassword] = useState("");
+    const { loginUser, loading, error } = useAuth()
 
     const handleSubmit = async (e) => {
+        console.log(userId, password)
         e.preventDefault();
-        // if (!staffId || !password) {
-        //     alert("User Id and Password must be filled.");
-        //     return;
-        // } else {
-        //     const data = await loginUser(staffId, password);
-        //     if (data) { navigate(`/layout/${staffId}/home`) }
-        // }
-        navigate(`/layout/ADMIN`)
+        if (!userId || !password) {
+            alert("User Id and Password must be filled.");
+            return;
+        } else {
+            const data = await loginUser(`${apiUrl}/user/login`, userId, password);
+            if (data) { navigate(`/layout/ADMIN/guidelines`) }
+        }
     }
 
     return (
@@ -37,14 +39,14 @@ const LoginForm = () => {
                 </div>
                 {/* Logos */}
                 <div className="flex items-center gap-8 mb-8 relative z-10">
-                    <div className="p-3 rounded-2xl bg-white/10 border border-white/20 shadow-lg hover:scale-105 transition-all duration-300">
+                    <div className="p-3 rounded-xl bg-white/10 border border-white/20 shadow-lg hover:scale-105 transition-all duration-300">
                         <img
                             src={JmcLogo}
                             alt="JMC Logo"
                             className="w-30 h-32"
                         />
                     </div>
-                    <div className="p-3 rounded-2xl bg-white/10 border border-white/20 shadow-lg hover:scale-105 transition-all duration-300">
+                    <div className="p-3 rounded-xl bg-white/10 border border-white/20 shadow-lg hover:scale-105 transition-all duration-300">
                         <img
                             src={Jmc75}
                             alt="75 Years"
@@ -106,7 +108,7 @@ const LoginForm = () => {
                                 type="text"
                                 className="w-full pl-12 pr-4 py-3 border border-gray-500 rounded-lg outline-none text-gray-700 placeholder-gray-500 focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition"
                                 placeholder="USERNAME"
-                                onChange={(e) => setStaffId(e.target.value.toUpperCase())}
+                                onChange={(e) => setUserId(e.target.value.toUpperCase())}
                                 required
                             />
                         </div>
@@ -128,7 +130,7 @@ const LoginForm = () => {
                             onClick={handleSubmit}
                             className="w-full py-3 bg-gradient-to-r from-green-700 to-green-600 hover:from-green-600 hover:to-green-700 
                                 text-white font-semibold rounded-lg shadow-md transition-transform transform hover:scale-[1.01] 
-                                flex items-center justify-center gap-2"
+                                flex items-center justify-center gap-2 cursor-pointer"
                         >
                             <FontAwesomeIcon icon={faLock} />
                             <span className="">LOGIN</span>

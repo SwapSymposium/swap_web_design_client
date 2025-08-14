@@ -11,7 +11,7 @@ function SideBar({ onClose }) {
 
     const navItems = [
         { name: 'Guidelines', path: `/layout/ADMIN/guidelines`, icon: faClipboardList, show: true },
-        { name: 'MCQ Quiz', path: `/layout/${staffId}/quiz`, icon: faFileCircleCheck, show: true },
+        { name: 'MCQ Quiz', path: `/layout/ADMIN/quiz`, icon: faFileCircleCheck, show: true },
         { name: 'Settings', path: `/layout/${staffId}/settings`, icon: faGear, show: true },
         { name: 'Manage', path: `/layout/${staffId}/manage`, icon: faUsersGear, show: true },
         { name: 'Answer Report', path: `/layout/${staffId}/report`, icon: faClipboardList, show: true },
