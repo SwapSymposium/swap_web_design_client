@@ -13,17 +13,16 @@ function LoginForm() {
     const apiUrl = import.meta.env.VITE_API_URL;
     const [userId, setUserId] = useState("");
     const [password, setPassword] = useState("");
-    const { loginUser, loading, error } = useAuth()
+    const { loginUser, loading, error, setError } = useAuth()
 
     const handleSubmit = async (e) => {
-        console.log(userId, password)
         e.preventDefault();
         if (!userId || !password) {
-            alert("User Id and Password must be filled.");
+            setError("Username and Password must be filled.");
             return;
         } else {
             const data = await loginUser(`${apiUrl}/user/login`, userId, password);
-            if (data) { navigate(`/layout/ADMIN/guidelines`) }
+            if (data) { navigate(`/layout/${userId}/guidelines`) }
         }
     }
 
@@ -96,9 +95,10 @@ function LoginForm() {
                         <h2 className="text-3xl font-extrabold text-center text-gray-800 mb-6">
                             SWAP STYLIFY
                         </h2>
-                        <p className="text-gray-500 text-center mb-8">
+                        <p className="text-gray-500 text-center mb-6">
                             Please login with your credentials
                         </p>
+                        {error && <p className="text-red-500 text-md mb-6">{error}</p>}
                         <div className="relative mb-8">
                             <FontAwesomeIcon
                                 icon={faUser}
@@ -106,7 +106,7 @@ function LoginForm() {
                             />
                             <input
                                 type="text"
-                                className="w-full pl-12 pr-4 py-3 border border-gray-500 rounded-lg outline-none text-gray-700 placeholder-gray-500 focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition"
+                                className="w-full pl-12 pr-4 py-3 border border-gray-500 rounded-lg outline-none text-gray-700 placeholder-gray-500 focus:ring-1 focus:ring-green-500 focus:border-green-500 transition"
                                 placeholder="USERNAME"
                                 onChange={(e) => setUserId(e.target.value.toUpperCase())}
                                 required
@@ -119,7 +119,7 @@ function LoginForm() {
                             />
                             <input
                                 type="password"
-                                className="w-full pl-12 pr-4 py-3 border border-gray-500 rounded-lg outline-none text-gray-700 placeholder-gray-500 focus:ring-2 focus:ring-sky-500 focus:border-sky-500 transition"
+                                className="w-full pl-12 pr-4 py-3 border border-gray-500 rounded-lg outline-none text-gray-700 placeholder-gray-500 focus:ring-1 focus:ring-green-500 focus:border-green-500 transition"
                                 placeholder="PASSWORD"
                                 onChange={(e) => setPassword(e.target.value)}
                                 required

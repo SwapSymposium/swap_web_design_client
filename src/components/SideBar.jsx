@@ -7,14 +7,14 @@ import { faClipboardList, faGear, faUsersGear, faFileCircleCheck, faRightFromBra
 
 function SideBar({ onClose }) {
 
-    const { staffId } = useParams();
+    const { userId } = useParams();
 
     const navItems = [
-        { name: 'Guidelines', path: `/layout/ADMIN/guidelines`, icon: faClipboardList, show: true },
-        { name: 'MCQ Quiz', path: `/layout/ADMIN/quiz`, icon: faFileCircleCheck, show: true },
-        { name: 'Settings', path: `/layout/${staffId}/settings`, icon: faGear, show: true },
-        { name: 'Manage', path: `/layout/${staffId}/manage`, icon: faUsersGear, show: true },
-        { name: 'Answer Report', path: `/layout/${staffId}/report`, icon: faClipboardList, show: true },
+        { name: 'Guidelines', path: `/layout/${userId}/guidelines`, icon: faClipboardList, show: true },
+        { name: 'MCQ Quiz', path: `/layout/${userId}/quiz`, icon: faFileCircleCheck, show: true },
+        { name: 'Settings', path: `/layout/${userId}/settings`, icon: faGear, show: userId === 'ADMIN' },
+        { name: 'Manage', path: `/layout/${userId}/manage`, icon: faUsersGear, show: userId === 'ADMIN' },
+        { name: 'Report', path: `/layout/${userId}/report`, icon: faClipboardList, show: userId === 'ADMIN' },
         { name: 'Logout', path: '/', icon: faRightFromBracket, show: true },
     ];
 
@@ -79,10 +79,10 @@ function SideBar({ onClose }) {
                     <img
                         src={Login}
                         alt="Profile"
-                        className="w-20 h-20 rounded-full shadow-lg border-4 border-white relative z-10"
+                        className="w-20 h-20 rounded-full shadow-lg border-2 border-white relative z-10"
                     />
                 </div>
-                <span className="text-white font-semibold text-md uppercase tracking-wide">{staffId}</span>
+                <span className="text-white font-bold text-md mt-3 uppercase tracking-wide">{userId}</span>
             </div>
             <nav className="flex flex-col gap-2.5">
                 {navItems.filter(item => item.show).map(renderNavItem)}

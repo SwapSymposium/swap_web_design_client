@@ -4,6 +4,8 @@ import LoginPage from './pages/LoginPage';
 import OverLayout from './layout/OverLayout';
 import GuideLines from './pages/GuideLines';
 import McqQuiz from './pages/McqQuiz';
+import Settings from './pages/Settings';
+import Report from './pages/Report';
 
 function App() {
 
@@ -11,9 +13,11 @@ function App() {
 		<Router>
 			<Routes>
 				<Route path="/" element={<LoginPage />} />
-				<Route path="/layout/ADMIN/*" element={<OverLayout />}>
+				<Route path="/layout/:userId/*" element={<OverLayout />}>
 					<Route path="guidelines" element={<GuideLines />} />
 					<Route path="quiz" element={<McqQuiz />} />
+					<Route path="settings" element={<Settings />} />
+					<Route path="report" element={<Report />} />
 				</Route>
 			</Routes>
 		</Router>

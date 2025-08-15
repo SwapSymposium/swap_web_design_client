@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { addDataAPI } from "../services/user";
+import { addDataAPI } from "../services/api";
 
 export const useAdd = () => {
 

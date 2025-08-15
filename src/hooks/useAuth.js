@@ -16,5 +16,5 @@ export const useAuth = () => {
             setLoading(false); return null;
         }
     }
-    return { loginUser, loading, error }
+    return { loginUser, loading, error, setError }
 }
