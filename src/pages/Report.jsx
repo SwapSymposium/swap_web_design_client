@@ -69,14 +69,14 @@ function Report() {
                         Download Excel
                     </button>
                     <div className="overflow-x-auto">
-                        <table className="w-full text-sm text-center bg-white rounded-lg shadow-md border border-gray-200">
-                            <thead className="bg-blue-600 text-white font-sans">
+                        <table className="text-center w-full bg-white rounded shadow-md border border-gray-300 border-collapse">
+                            <thead className="bg-gradient-to-br from-green-700 via-green-600 to-green-600 text-white overflow-auto">
                                 <tr>
                                     {[
                                         "S No", "User ID", "Member Name 1", "Member Name 2",
-                                        "Contact No", "Department", "College", "Scores", "Updated At"
+                                        "Scores", "Updated At", "Department", "College",
                                     ].map((header, idx) => (
-                                        <th key={idx} className="px-4 py-3 h-12 border uppercase border-gray-200 font-bold text-md">
+                                        <th key={idx} className="px-4 h-12 py-2 border border-gray-300 whitespace-nowrap uppercase">
                                             {header}
                                         </th>
                                     ))}
@@ -86,17 +86,16 @@ function Report() {
                                 {data.map((user, index) => (
                                     <tr
                                         key={index}
-                                        className={`h-12 font-semibold transition-colors uppercase duration-200 hover:bg-blue-50 ${index % 2 === 0 ? "bg-gray-50" : "bg-white"}`}
+                                        className={`h-12 transition-colors uppercase duration-200 hover:bg-blue-50 ${index % 2 === 0 ? "bg-gray-50" : "bg-white"}`}
                                     >
-                                        <td className="px-4 py-2 border border-gray-200 text-md">{index + 1}</td>
-                                        <td className="px-4 py-2 border border-gray-200 text-md">{user.userId}</td>
-                                        <td className="px-4 py-2 border border-gray-200 text-md">{user.memberName1}</td>
-                                        <td className="px-4 py-2 border border-gray-200 text-md">{user.memberName2}</td>
-                                        <td className="px-4 py-2 border border-gray-200 text-md">{user.contactNo}</td>
-                                        <td className="px-4 py-2 border border-gray-200 text-md">{user.deptName}</td>
-                                        <td className="px-4 py-2 border border-gray-200 text-md">{user.clgName}</td>
-                                        <td className="px-4 py-2 border border-gray-200 text-md">{user.scores}</td>
-                                        <td className="px-4 py-2 border border-gray-200 text-md">{new Date(user.updatedAt).toLocaleString()}</td>
+                                        <td className="px-4 py-2 border border-gray-200 text-md whitespace-nowrap">{index + 1}</td>
+                                        <td className="px-4 py-2 border border-gray-200 text-md whitespace-nowrap">{user.userId}</td>
+                                        <td className="px-4 py-2 border border-gray-200 text-md whitespace-nowrap">{user.memberName1}</td>
+                                        <td className="px-4 py-2 border border-gray-200 text-md whitespace-nowrap">{user.memberName2}</td>
+                                        <td className="px-4 py-2 border border-gray-200 text-md whitespace-nowrap">{user.scores}</td>
+                                        <td className="px-4 py-2 border border-gray-200 text-md whitespace-nowrap">{new Date(user.updatedAt).toLocaleString()}</td>
+                                        <td className="px-4 py-2 border border-gray-200 text-md whitespace-nowrap">{user.deptName}</td>
+                                        <td className="px-4 py-2 border border-gray-200 text-md whitespace-nowrap">{user.clgName}</td>
                                     </tr>
                                 ))}
                             </tbody>

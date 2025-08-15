@@ -6,6 +6,7 @@ import GuideLines from './pages/GuideLines';
 import McqQuiz from './pages/McqQuiz';
 import Settings from './pages/Settings';
 import Report from './pages/Report';
+import Manage from './pages/Manage';
 
 function App() {
 
@@ -18,6 +19,7 @@ function App() {
 					<Route path="quiz" element={<McqQuiz />} />
 					<Route path="settings" element={<Settings />} />
 					<Route path="report" element={<Report />} />
+					<Route path="manage" element={<Manage />} />
 				</Route>
 			</Routes>
 		</Router>
