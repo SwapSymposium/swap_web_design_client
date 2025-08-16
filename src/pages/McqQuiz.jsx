@@ -2,6 +2,10 @@ import React, { useState, useMemo, useRef, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { useAdd } from "../hooks/useAdd";
 import { useFetch } from "../hooks/useFetch";
+import Galileo from "../assets/Galileo.jpg";
+import Thomas from "../assets/Thomas.jpg";
+import Newton from "../assets/Newton.jpeg";
+import Babbage from "../assets/Babbage.jpeg";
 
 const McqQuiz = () => {
 
@@ -11,22 +15,350 @@ const McqQuiz = () => {
 	const [timerStarted, setTimerStarted] = useState(false);
 
 	const questions = [
-		{ q: "What is the capital of France?", options: ["Berlin", "Madrid", "Paris", "Rome"], answer: "Paris" },
-		{ q: "Which planet is known as the Red Planet?", options: ["Earth", "Mars", "Venus", "Jupiter"], answer: "Mars" },
-		{ q: "Who wrote 'Hamlet'?", options: ["Charles Dickens", "William Shakespeare", "Leo Tolstoy", "Mark Twain"], answer: "William Shakespeare" },
-		{ q: "What is the chemical symbol for water?", options: ["H2O", "O2", "CO2", "NaCl"], answer: "H2O" },
-		{ q: "Which is the largest mammal?", options: ["African Elephant", "Blue Whale", "Giraffe", "Hippopotamus"], answer: "Blue Whale" },
-		{ q: "Who painted the Mona Lisa?", options: ["Pablo Picasso", "Leonardo da Vinci", "Vincent van Gogh", "Michelangelo"], answer: "Leonardo da Vinci" },
-		{ q: "What is the square root of 64?", options: ["6", "8", "10", "12"], answer: "8" },
-		{ q: "Which gas do plants absorb?", options: ["Oxygen", "Nitrogen", "Carbon Dioxide", "Helium"], answer: "Carbon Dioxide" },
-		{ q: "Which is the fastest land animal?", options: ["Cheetah", "Tiger", "Horse", "Leopard"], answer: "Cheetah" },
-		{ q: "What is the capital of Japan?", options: ["Seoul", "Beijing", "Tokyo", "Bangkok"], answer: "Tokyo" },
-		{ q: "Which ocean is the largest?", options: ["Atlantic", "Indian", "Pacific", "Arctic"], answer: "Pacific" },
-		{ q: "What is the hardest natural substance?", options: ["Gold", "Diamond", "Iron", "Platinum"], answer: "Diamond" },
-		{ q: "How many continents are there?", options: ["5", "6", "7", "8"], answer: "7" },
-		{ q: "Which is the tallest mountain?", options: ["Mount Everest", "K2", "Kangchenjunga", "Makalu"], answer: "Mount Everest" },
-		{ q: "Who discovered gravity?", options: ["Albert Einstein", "Isaac Newton", "Galileo Galilei", "Nikola Tesla"], answer: "Isaac Newton" }
-	];
+		{
+			q: "What is the capital of France?",
+			options: [
+				{ type: "text", value: "Berlin" },
+				{ type: "text", value: "Madrid" },
+				{ type: "text", value: "Paris" },
+				{ type: "text", value: "Rome" }
+			],
+			answer: "Paris",
+			marks: 1
+		},
+		{
+			q: "What will be the output of this JavaScript code?\nlet x = 5;\nlet y = '5';\nconsole.log(x == y);\nconsole.log(x === y);\n",
+			options: [
+				{ type: "text", value: "true true" },
+				{ type: "text", value: "true false" },
+				{ type: "text", value: "false true" },
+				{ type: "text", value: "false false" }
+			],
+			answer: "true false",
+			marks: 1
+
+		},
+		{
+			q: "Which is the largest mammal?",
+			options: [
+				{ type: "text", value: "African Elephant" },
+				{ type: "text", value: "Blue Whale" },
+				{ type: "text", value: "Giraffe" },
+				{ type: "text", value: "Hippopotamus" }
+			],
+			answer: "Blue Whale",
+			marks: 1
+		},
+		{
+			q: "What is the capital of Japan?",
+			options: [
+				{ type: "text", value: "Seoul" },
+				{ type: "text", value: "Beijing" },
+				{ type: "text", value: "Tokyo" },
+				{ type: "text", value: "Bangkok" }
+			],
+			answer: "Tokyo",
+			marks: 1
+		},
+		{
+			q: "Which ocean is the largest?",
+			options: [
+				{ type: "text", value: "Atlantic" },
+				{ type: "text", value: "Indian" },
+				{ type: "text", value: "Pacific" },
+				{ type: "text", value: "Arctic" }
+			],
+			answer: "Pacific",
+			marks: 1
+		},
+		{
+			q: "Who discovered gravity?",
+			options: [
+				{ type: "text", value: "Albert Einstein" },
+				{ type: "text", value: "Isaac Newton" },
+				{ type: "text", value: "Galileo Galilei" },
+				{ type: "text", value: "Nikola Tesla" }
+			],
+			answer: "Isaac Newton",
+			marks: 1
+		},
+		{
+			q: "Which is the tallest mountain?",
+			options: [
+				{ type: "text", value: "Mount Everest" },
+				{ type: "text", value: "K2" },
+				{ type: "text", value: "Kangchenjunga" },
+				{ type: "text", value: "Makalu" }
+			],
+			answer: "Mount Everest",
+			marks: 1
+		},
+		{
+			q: "What is the hardest natural substance?",
+			options: [
+				{ type: "text", value: "Gold" },
+				{ type: "text", value: "Diamond" },
+				{ type: "text", value: "Iron" },
+				{ type: "text", value: "Platinum" }
+			],
+			answer: "Diamond",
+			marks: 1
+		},
+		{
+			q: "Which gas do plants absorb?",
+			options: [
+				{ type: "text", value: "Oxygen" },
+				{ type: "text", value: "Nitrogen" },
+				{ type: "text", value: "Carbon Dioxide" },
+				{ type: "text", value: "Helium" }
+			],
+			answer: "Carbon Dioxide",
+			marks: 1
+		},
+		{
+			q: "Which is the fastest land animal?",
+			options: [
+				{ type: "text", value: "Cheetah" },
+				{ type: "text", value: "Tiger" },
+				{ type: "text", value: "Horse" },
+				{ type: "text", value: "Leopard" }
+			],
+			answer: "Cheetah",
+			marks: 1
+		},
+
+		{
+			q: "Choose the correct form: She ___ to school every day.",
+			options: [
+				{ type: "text", value: "go" },
+				{ type: "text", value: "goes" },
+				{ type: "text", value: "gone" },
+				{ type: "text", value: "going" }
+			],
+			answer: "goes",
+			marks: 1
+		},
+		{
+			q: "Select the correct article: He bought ___ apple.",
+			options: [
+				{ type: "text", value: "a" },
+				{ type: "text", value: "an" },
+				{ type: "text", value: "the" },
+				{ type: "text", value: "no article" }
+			],
+			answer: "an",
+			marks: 1
+		},
+		{
+			q: "Which is the correct past tense of 'write'?",
+			options: [
+				{ type: "text", value: "writed" },
+				{ type: "text", value: "wrote" },
+				{ type: "text", value: "written" },
+				{ type: "text", value: "writes" }
+			],
+			answer: "wrote",
+			marks: 1
+		},
+		{
+			q: "Choose the correct pronoun: This is ___ book.",
+			options: [
+				{ type: "text", value: "me" },
+				{ type: "text", value: "mine" },
+				{ type: "text", value: "I" },
+				{ type: "text", value: "my" }
+			],
+			answer: "my",
+			marks: 1
+		},
+		{
+			q: "Which sentence is correct?",
+			options: [
+				{ type: "text", value: "He don’t like tea." },
+				{ type: "text", value: "He doesn’t like tea." },
+				{ type: "text", value: "He doesn’t likes tea." },
+				{ type: "text", value: "He don’t likes tea." }
+			],
+			answer: "He doesn’t like tea.",
+			marks: 1
+		},
+		{
+			q: "Identify the adjective: The sky is blue.",
+			options: [
+				{ type: "text", value: "sky" },
+				{ type: "text", value: "is" },
+				{ type: "text", value: "blue" },
+				{ type: "text", value: "the" }
+			],
+			answer: "blue",
+			marks: 1
+		},
+		{
+			q: "Select the correct preposition: The cat is ___ the table.",
+			options: [
+				{ type: "text", value: "in" },
+				{ type: "text", value: "on" },
+				{ type: "text", value: "at" },
+				{ type: "text", value: "into" }
+			],
+			answer: "on",
+			marks: 1
+		},
+		{
+			q: "What is the plural of 'child'?",
+			options: [
+				{ type: "text", value: "childs" },
+				{ type: "text", value: "children" },
+				{ type: "text", value: "childes" },
+				{ type: "text", value: "childrens" }
+			],
+			answer: "children",
+			marks: 1
+		},
+		{
+			q: "Which sentence is in passive voice?",
+			options: [
+				{ type: "text", value: "The boy kicked the ball." },
+				{ type: "text", value: "The ball was kicked by the boy." },
+				{ type: "text", value: "The boy is kicking the ball." },
+				{ type: "text", value: "The boy kicks the ball." }
+			],
+			answer: "The ball was kicked by the boy.",
+			marks: 1
+		},
+		{
+			q: "Fill in the blank: She has been living here ___ 2010.",
+			options: [
+				{ type: "text", value: "for" },
+				{ type: "text", value: "since" },
+				{ type: "text", value: "from" },
+				{ type: "text", value: "by" }
+			],
+			answer: "since",
+			marks: 1
+		},
+		{
+			q: "Which is a conjunction?",
+			options: [
+				{ type: "text", value: "Quickly" },
+				{ type: "text", value: "And" },
+				{ type: "text", value: "Sky" },
+				{ type: "text", value: "Blue" }
+			],
+			answer: "And",
+			marks: 1
+		},
+		{
+			q: "Identify the adverb: She sings beautifully.",
+			options: [
+				{ type: "text", value: "She" },
+				{ type: "text", value: "sings" },
+				{ type: "text", value: "beautifully" },
+				{ type: "text", value: "song" }
+			],
+			answer: "beautifully",
+			marks: 1
+		},
+		{
+			q: "What is the comparative of 'good'?",
+			options: [
+				{ type: "text", value: "gooder" },
+				{ type: "text", value: "better" },
+				{ type: "text", value: "best" },
+				{ type: "text", value: "more good" }
+			],
+			answer: "better",
+			marks: 1
+		},
+		{
+			q: "Choose the correct sentence:",
+			options: [
+				{ type: "text", value: "She enjoy reading books." },
+				{ type: "text", value: "She enjoys reading books." },
+				{ type: "text", value: "She enjoying reading books." },
+				{ type: "text", value: "She enjoyed reading book." }
+			],
+			answer: "She enjoys reading books.",
+			marks: 1
+		},
+		{
+			q: "Select the correct question tag: You are coming, ___?",
+			options: [
+				{ type: "text", value: "isn’t you" },
+				{ type: "text", value: "aren’t you" },
+				{ type: "text", value: "don’t you" },
+				{ type: "text", value: "won’t you" }
+			],
+			answer: "aren’t you",
+			marks: 1
+		},
+		{
+			q: "Choose the synonym of 'happy'.",
+			options: [
+				{ type: "text", value: "Sad" },
+				{ type: "text", value: "Joyful" },
+				{ type: "text", value: "Angry" },
+				{ type: "text", value: "Tired" }
+			],
+			answer: "Joyful",
+			marks: 1
+		},
+		{
+			q: "Choose the antonym of 'difficult'.",
+			options: [
+				{ type: "text", value: "Easy" },
+				{ type: "text", value: "Hard" },
+				{ type: "text", value: "Tough" },
+				{ type: "text", value: "Complicated" }
+			],
+			answer: "Easy",
+			marks: 1
+		},
+		{
+			q: "Which tense is this sentence in? She is eating.",
+			options: [
+				{ type: "text", value: "Simple Present" },
+				{ type: "text", value: "Present Continuous" },
+				{ type: "text", value: "Present Perfect" },
+				{ type: "text", value: "Past Continuous" }
+			],
+			answer: "Present Continuous",
+			marks: 1
+		},
+		{
+			q: "Choose the correct reported speech: He said, 'I am tired'.",
+			options: [
+				{ type: "text", value: "He said he was tired." },
+				{ type: "text", value: "He said he is tired." },
+				{ type: "text", value: "He said I am tired." },
+				{ type: "text", value: "He said that he will tired." }
+			],
+			answer: "He said he was tired.",
+			marks: 1
+		},
+		{
+			q: "Which is the correct sentence?",
+			options: [
+				{ type: "text", value: "She don’t know the answer." },
+				{ type: "text", value: "She doesn’t knows the answer." },
+				{ type: "text", value: "She doesn’t know the answer." },
+				{ type: "text", value: "She not know the answer." }
+			],
+			answer: "She doesn’t know the answer.",
+			marks: 1
+		},
+		{
+			q: "Which of these photo is Charles Babbage?",
+			options: [
+				{ type: "image", value: Babbage },
+				{ type: "image", value: Newton },
+				{ type: "image", value: Galileo },
+				{ type: "image", value: Thomas }
+			],
+			answer: Babbage,
+			marks: 1
+		}
+	]
 
 	const { addData } = useAdd();
 	const { fetchData } = useFetch();
@@ -191,14 +523,14 @@ const McqQuiz = () => {
 									: "border-gray-300 hover:shadow-md"
 									}`}
 							>
-								<h2 className="font-semibold text-gray-800 mb-4">
+								<h2 className="font-semibold text-gray-800 mb-4" style={{ whiteSpace: "pre-line" }}>
 									{qIndex + 1}. {q.q}
 								</h2>
 								<div className="grid grid-cols-1 sm:grid-cols-2 gap-4.5">
 									{q.options.map((option, oIndex) => (
 										<label
 											key={oIndex}
-											className={`flex items-center gap-3 p-3 border rounded-lg cursor-pointer transition-all ${answers[qIndex] === option
+											className={`flex items-center gap-3 p-3 border rounded-lg cursor-pointer transition-all ${answers[qIndex] === option.value
 												? "border-blue-500 bg-blue-50"
 												: "border-gray-300 hover:border-blue-400"
 												}`}
@@ -206,12 +538,20 @@ const McqQuiz = () => {
 											<input
 												type="radio"
 												name={`q${qIndex}`}
-												value={option}
-												checked={answers[qIndex] === option}
-												onChange={() => handleSelect(qIndex, option)}
+												value={option.value}
+												checked={answers[qIndex] === option.value}
+												onChange={() => handleSelect(qIndex, option.value)}
 												className="w-4 h-4 text-blue-500"
 											/>
-											<span className="text-gray-700">{option}</span>
+											{option.type === "text" ? (
+												<span className="text-gray-700">{option.value}</span>
+											) : (
+												<img
+													src={option.value}
+													alt={`Option ${oIndex + 1}`}
+													className="w-full h-96 object-contain rounded-lg border"
+												/>
+											)}
 										</label>
 									))}
 								</div>
